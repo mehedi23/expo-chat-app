@@ -1,7 +1,8 @@
+import { colors } from '@/constants/theme';
 import { Stack } from "expo-router";
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-  
+
 export default function RootLayout() {
   const insets = useSafeAreaInsets();
 
@@ -18,7 +19,7 @@ export default function RootLayout() {
           left: 0,
           right: 0,
           height: insets.top,
-          backgroundColor: 'red',
+          backgroundColor: colors.primary,
         }}
       />
       <Stack screenOptions={{ headerShown: false }} />
@@ -29,7 +30,7 @@ export default function RootLayout() {
           right: 0,
           bottom: 0,
           height: insets.bottom,
-          backgroundColor: 'red',
+          backgroundColor: colors.primary,
         }}
       />
     </View>
