@@ -1,7 +1,9 @@
 import Container from '@/components/UI/Container'
 import { colors } from '@/constants/theme'
+import { Link } from 'expo-router'
 import { useState } from 'react'
 import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
+
 
 const LogIn = () => {
   const [email, setEmail] = useState('')
@@ -16,7 +18,7 @@ const LogIn = () => {
     <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
       <Container>
         <View style={styles.container}>
-          <Text style={styles.title}>Welcome Back</Text>
+          <Text style={styles.title}>Welcome</Text>
           <Text style={styles.subtitle}>Sign in to your account</Text>
           
           <View style={styles.formContainer}>
@@ -50,9 +52,16 @@ const LogIn = () => {
               <Text style={styles.loginButtonText}>Log In</Text>
             </TouchableOpacity>
             
-            <TouchableOpacity style={styles.forgotPassword}>
-              <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
-            </TouchableOpacity>
+            <View style={{...styles.footerText, marginBottom: 10}}>
+              <Text style={styles.footerTextText}>Forgot Password?</Text>
+            </View>
+            
+            <View style={styles.footerText}>
+              <Text style={styles.footerTextText}>
+                 <Link href="/(auth)/register"> Don't have an account? Sign Up</Link>
+              </Text>
+            </View>
+
           </View>
         </View>
       </Container>
@@ -97,7 +106,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 14,
-    fontSize: 14,
+    fontSize: 16,
     backgroundColor: '#fff',
   },
   loginButton: {
@@ -113,10 +122,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
-  forgotPassword: {
+  footerText: {
     alignItems: 'center',
   },
-  forgotPasswordText: {
+  footerTextText: {
     color: colors.primary,
     fontSize: 14,
     fontWeight: '500',
